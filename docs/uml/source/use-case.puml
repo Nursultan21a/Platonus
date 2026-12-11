@@ -1,0 +1,55 @@
+@startuml
+title Platonus — Қолдану сценарийлері
+left to right direction
+skinparam backgroundColor #FAFCFC
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam dpi 140
+skinparam ArrowColor #426B69
+skinparam actorBorderColor #174B46
+skinparam actorFontColor #174B46
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #74AA9C
+  FontColor #234F49
+}
+skinparam rectangle {
+  BackgroundColor #EEF6F2
+  BorderColor #8CB5AA
+  FontColor #174B46
+}
+
+actor "Пайдаланушы" as User
+rectangle "Platonus оқу веб-жобасы" {
+  usecase "Басты бет пен\nкөрсеткіштерді көру" as Dashboard
+  usecase "Студенттерді\nқосу және өшіру" as Students
+  usecase "Оқытушыларды\nқосу және өшіру" as Teachers
+  usecase "Пәндерді қосу, оқытушыға\nбекіту және өшіру" as Courses
+  usecase "Бағаны енгізу\nжәне жаңарту" as Grades
+  usecase "Бағаны өшіру" as DeleteGrade
+  usecase "Бағаның 0–100 аралығында\nболуын тексеру" as Validate
+  usecase "Іздеу және\nтоп / пән бойынша сүзу" as Search
+  usecase "Транскриптті көру" as Transcript
+  usecase "Кредиттік GPA\nесептеу" as GPA
+  usecase "Транскриптті\nCSV түрінде жүктеу" as CSV
+}
+
+User --> Dashboard
+User --> Students
+User --> Teachers
+User --> Courses
+User --> Grades
+User --> DeleteGrade
+User --> Search
+User --> Transcript
+User --> CSV
+Grades ..> Validate : <<include>>
+Transcript ..> GPA : <<include>>
+CSV ..> Transcript : <<extend>>
+
+note bottom of User
+  Бір компьютердегі оқу моделі.
+  Жеке рөлдер мен кіру жүйесі жоқ.
+end note
+@enduml

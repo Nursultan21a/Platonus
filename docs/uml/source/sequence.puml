@@ -1,0 +1,71 @@
+@startuml
+title Platonus — Бағаны сақтау және GPA нәтижесін көрсету
+hide footbox
+skinparam backgroundColor #FAFCFC
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam dpi 135
+skinparam ArrowColor #426B69
+skinparam participant {
+  BackgroundColor #EAF4EF
+  BorderColor #548C7D
+  FontColor #234F49
+}
+skinparam actorBorderColor #174B46
+skinparam note {
+  BackgroundColor #FFF9E9
+  BorderColor #D5C896
+}
+skinparam sequenceGroupBorderColor #A6BDB7
+skinparam sequenceGroupBackgroundColor #F1F6F4
+
+actor "Пайдаланушы" as User
+boundary "Браузер\napp.js" as Browser
+control "Main" as Main
+control "AcademicRegistry" as Registry
+control "GPACalculator" as GPA
+
+User -> Browser : Студент, пән және баға енгізу\n«Сақтау» басу
+Browser -> Main : POST /api/grades\nstudentId, courseId, score
+Main -> Registry : putGrade(fields)
+Registry -> Registry : change(): алдыңғы күйді сақтау
+Registry -> Registry : Студент пен пәнді табу\nnew Grade(...): бағаны тексеру
+
+alt Студент, пән және баға дұрыс
+  Registry -> Registry : Бар бағаны жаңарту\nнемесе жаңа баға қосу
+  Registry -> Registry : save(): JSON файлға сақтау
+  note right of Registry
+    data/platonus.json
+    Уақытша файл жазылып,
+    негізгі файл ауыстырылады.
+    save() snapshot() арқылы GPA-ны да есептейді.
+  end note
+  Registry --> Main : Сақтау аяқталды
+  Main --> Browser : HTTP 200\n«Сәтті сақталды»
+  Browser -> Main : GET /api/state
+  Main -> Registry : snapshot()
+  loop Әр студент үшін
+    Registry -> Registry : transcript(studentId)
+    Registry -> GPA : calculateGPA(transcript)
+    GPA -> GPA : Σ (балл × кредит) / Σ кредит
+    GPA --> Registry : GPA мәні
+  end
+  Registry --> Main : Жазбалар, бағалар және GPA
+  Main --> Browser : HTTP 200 · JSON
+  Browser --> User : Бағалар журналын жаңарту
+  User -> Browser : Транскрипт бөлімін ашу
+  Browser --> User : Жаңа GPA мәнін көрсету
+else Баға немесе сілтемелер қате
+  Registry -> Registry : Алдыңғы күйді қалпына келтіру
+  Registry --> Main : GradeException немесе\nIllegalArgumentException
+  Main --> Browser : HTTP 400 · қате хабарламасы
+  Browser --> User : Қате себебін көрсету
+end
+
+legend bottom
+  Негізгі сценарий көрсетілген; қосалқы шақырулар қысқартылған.
+  Баға шегі: 0–100, NaN және Infinity қабылданбайды.
+  Файлға жазу қатесі болса: HTTP 500, өзгеріс кері қайтарылады.
+endlegend
+@enduml
