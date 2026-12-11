@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="students" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6M21 21v-3a6 6 0 0 0-4-5"/></symbol>
+  <symbol id="teacher" viewBox="0 0 24 24"><path d="M4 3h17v12H11M16 19h5M18 15v4"/><circle cx="6" cy="11" r="3"/><path d="M1 22v-3a5 5 0 0 1 10 0v3M11 8h5"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M4 3h6a3 3 0 0 1 3 3v15a4 4 0 0 0-4-3H3V4a1 1 0 0 1 1-1ZM20 3h-4a3 3 0 0 0-3 3v15a4 4 0 0 1 4-3h5V4a1 1 0 0 0-1-1Z"/></symbol>
+  <symbol id="journal" viewBox="0 0 24 24"><path d="M5 3h15v18H5zM2 7h5M2 12h5M2 17h5M10 8h6M10 12h6M10 16h4"/></symbol>
+  <symbol id="transcript" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H4V2h2ZM14 2v6h6M8 12h8M8 16h8M8 19h5"/></symbol>
+  <symbol id="university" viewBox="0 0 24 24"><path d="m2 8 10-6 10 6H2ZM4 10v9M9 10v9M15 10v9M20 10v9M2 22h20"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 11h18M7 15h2M13 15h2"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="delete" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-4M12 16V7M17 16v-6"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="m16 3 5 5-12 12-6 1 1-6L16 3ZM13 6l5 5"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/></symbol>
+</svg>
